@@ -11,12 +11,12 @@ public class GameRoot : MonoBehaviour
 
     private void Update()
     {
-        LuaManager.UpdateTick();
+        LuaManager.Instance.UpdateTick();
     }
 
     private void OnDestroy()
     {
-        LuaManager.instance.OnDestroy();
+        LuaManager.Instance.OnDestroy();
     }
 
 }

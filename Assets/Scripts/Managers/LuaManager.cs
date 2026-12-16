@@ -1,19 +1,11 @@
-using System;
-using System.IO;
 using UnityEngine;
 using XLua;
 
-public class LuaManager : MonoBehaviour
+public class LuaManager
 {
-    public static LuaManager instance { get; private set; }
+    public static LuaManager Instance { get; private set; }
 
-    public LuaEnv luaEnv { get; private set; }
-
-    public LuaTable playerStats { get; private set; }
-
-    public LuaTable skeletonStats { get; private set; }
-
-    public LuaTable redHoodStats { get; private set;  }
+    public LuaEnv LuaEnv { get; private set; }
 
     public float lastGCTime;
 
@@ -21,11 +13,10 @@ public class LuaManager : MonoBehaviour
 
     public static void CreateInstance()
     {
-        if (instance != null) return;
+        if (Instance != null) return;
 
-        instance = new LuaManager();
-        instance.Init();
-
+        Instance = new LuaManager();
+        Instance.Init();
     }
 
     // 每秒Tick一次，驱动Lua GC，在GameRoot.Update()调用
@@ -47,43 +38,13 @@ public class LuaManager : MonoBehaviour
 
     public void OnDestroy()
     {
-        luaEnv?.Dispose();
-        instance = null;
+        LuaEnv?.Dispose();
+        Instance = null;
     }
     
     private void Init()
     {
-        luaEnv = new LuaEnv();
-        luaEnv.AddLoader((ref string filepath) =>
-        {
-            string path = Path.Combine(Application.streamingAssetsPath, "Lua", filepath.Replace('.', '/') + ".lua");
-
-            if (File.Exists(path))
-            {
-                Debug.Log(filepath + " 脚本读取成功");
-                return File.ReadAllBytes(path);
-            }
-
-            Debug.LogError(filepath + " 读取失败: " + path);
-            return null;
-        });
-
-        LuaDoString();
-        LuaRegister();
+        LuaEnv = new LuaEnv();
+        LuaEnv.AddLoader(CustomLoader);
     }
-
-    private void LuaDoString()
-    {
-        luaEnv.DoString("PlayerStats = require('PlayerStats')");
-        luaEnv.DoString("SkeletonStats = require('SkeletonStats')");
-        luaEnv.DoString("RedHoodStats = require('RedHoodStats')");
-    }
-
-    public void LuaRegister()
-    {
-        playerStats = luaEnv.Global.Get<LuaTable>("PlayerStats");
-        skeletonStats = luaEnv.Global.Get<LuaTable>("SkeletonStats");
-        redHoodStats = luaEnv.Global.Get<LuaTable>("RedHoodStats");
-    }
-
 }

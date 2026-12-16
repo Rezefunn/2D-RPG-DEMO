@@ -14,10 +14,6 @@ public class EnemyRedHoodStats : CharacterStats
 
         enemy = GetComponent<Enemy>();
 
-        maxHealth = LuaManager.instance.redHoodStats.Get<int>("maxHealth");
-        damage = LuaManager.instance.redHoodStats.Get<int>("damage");
-        moveSpeed = LuaManager.instance.redHoodStats.Get<int>("moveSpeed");
-        arrowSpeed = LuaManager.instance.redHoodStats.Get<int>("arrowSpeed");
     }
 
     public override void TakeDamage(int _damage)

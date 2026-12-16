@@ -11,10 +11,6 @@ public class PlayerStats : CharacterStats
         base.Start();
 
         player = GetComponent<Player>();
-
-        maxHealth = LuaManager.instance.playerStats.Get<int>("maxHealth");
-        damage = LuaManager.instance.playerStats.Get<int>("damage");
-        moveSpeed = LuaManager.instance.playerStats.Get<int>("moveSpeed");
     }
 
     public override void TakeDamage(int _damage)

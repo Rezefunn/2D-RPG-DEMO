@@ -11,10 +11,6 @@ public class EnemySkeletonStats : CharacterStats
         base.Start();
 
         enemy = GetComponent<Enemy>();
-
-        maxHealth = LuaManager.instance.skeletonStats.Get<int>("maxHealth");
-        damage = LuaManager.instance.skeletonStats.Get<int>("damage");
-        moveSpeed = LuaManager.instance.skeletonStats.Get<int>("moveSpeed");
     }
 
     public override void TakeDamage(int _damage)
