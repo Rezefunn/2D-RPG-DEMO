@@ -14,6 +14,8 @@ public class LuaManager : MonoBehaviour
 
     public LuaTable redHoodStats { get; private set;  }
 
+    public float lastGCTime;
+
     private LuaManager() { }
 
     public static void CreateInstance()
@@ -22,12 +24,12 @@ public class LuaManager : MonoBehaviour
 
         instance = new LuaManager();
         instance.Init();
+
     }
 
     private void Init()
     {
         luaEnv = new LuaEnv();
-
         luaEnv.AddLoader((ref string filepath) =>
         {
             string path = Path.Combine(Application.streamingAssetsPath, "Lua", filepath.Replace('.', '/') + ".lua");
