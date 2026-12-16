@@ -9,8 +9,9 @@ public class GameRoot : MonoBehaviour
         LuaManager.CreateInstance();
     }
 
-    private void Start()
+    private void Update()
     {
+        LuaManager.UpdateTick();
     }
 
     private void OnDestroy()

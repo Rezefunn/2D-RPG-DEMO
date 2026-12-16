@@ -2,6 +2,7 @@ using System;
 using System.IO;
 using UnityEngine;
 using XLua;
+
 public class LuaManager : MonoBehaviour
 {
     public static LuaManager instance { get; private set; }
@@ -27,6 +28,29 @@ public class LuaManager : MonoBehaviour
 
     }
 
+    // 每秒Tick一次，驱动Lua GC，在GameRoot.Update()调用
+    public void UpdateTick()
+    {
+        if (Time.time - lastGCTime > 1f)
+        {
+            LuaEnv.Tick();
+            lastGCTime = Time.time;
+        }
+    }
+
+    // 返回Lua文件的字节
+    public byte[] CustomLoader(ref string filepath)
+    {
+
+        return null;
+    }
+
+    public void OnDestroy()
+    {
+        luaEnv?.Dispose();
+        instance = null;
+    }
+    
     private void Init()
     {
         luaEnv = new LuaEnv();
@@ -62,11 +86,4 @@ public class LuaManager : MonoBehaviour
         redHoodStats = luaEnv.Global.Get<LuaTable>("RedHoodStats");
     }
 
-    public void OnDestroy()
-    {
-
-        luaEnv?.Dispose();
-
-        instance = null;
-    }
 }
