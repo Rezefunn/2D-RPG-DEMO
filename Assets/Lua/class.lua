@@ -13,7 +13,7 @@ local function class()
         local instance = setmetatable({}, cls)
         instance.class = cls
         if instance.ctor then
-            instance:ctor(...)
+            instance:ctor(...)  -- 等价于 instance.ctor(self, ...)
         end
         
         return instance
