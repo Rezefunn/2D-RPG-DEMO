@@ -15,7 +15,7 @@ MonoBehaviour:
   m_DefaultGroup: 1638fd78826d61e47bca8f8e870739e3
   m_currentHash:
     serializedVersion: 2
-    Hash: 00000000000000000000000000000000
+    Hash: 93ffcdd65bd2eada590b10e5a30ee193
   m_OptimizeCatalogSize: 0
   m_BuildRemoteCatalog: 0
   m_BundleLocalCatalog: 0
@@ -87,6 +87,7 @@ MonoBehaviour:
   m_LabelTable:
     m_LabelNames:
     - default
+    - LuaScripts
   m_SchemaTemplates: []
   m_GroupTemplateObjects:
   - {fileID: 11400000, guid: 33fd3d7bfa84e15479991ffa5890a910, type: 2}

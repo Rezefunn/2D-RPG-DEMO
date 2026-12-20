@@ -1,4 +1,8 @@
+using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.AddressableAssets;
+using UnityEngine.ResourceManagement.AsyncOperations;
 using XLua;
 
 public class LuaManager
@@ -7,7 +11,11 @@ public class LuaManager
 
     public LuaEnv LuaEnv { get; private set; }
 
+    private Dictionary<string, byte[]> luaScripts = new Dictionary<string, byte[]>();
+
     public float lastGCTime;
+
+    public bool IsReady { get; private set; }
 
     private LuaManager() { }
 
@@ -22,6 +30,8 @@ public class LuaManager
     // 每秒Tick一次，驱动Lua GC，在GameRoot.Update()调用
     public void UpdateTick()
     {
+        if (!IsReady || LuaEnv == null) return;
+
         if (Time.time - lastGCTime > 1f)
         {
             LuaEnv.Tick();
@@ -29,22 +39,75 @@ public class LuaManager
         }
     }
 
-    // 返回Lua文件的字节
-    public byte[] CustomLoader(ref string filepath)
-    {
-
-        return null;
-    }
-
     public void OnDestroy()
     {
         LuaEnv?.Dispose();
+        LuaEnv = null;
+        IsReady = false;
         Instance = null;
     }
-    
+
     private void Init()
     {
         LuaEnv = new LuaEnv();
-        LuaEnv.AddLoader(CustomLoader);
+        LuaEnv.AddLoader(CustomLoader); //注册自定义加载器，不会马上调用CustomLoader()，当执行require()时才会调用CustomLoader()
+    }
+
+    public IEnumerator InitAsync()
+    {
+        yield return LoadLuaScripts();
+
+        if (!luaScripts.ContainsKey("Main"))
+        {
+            Debug.LogError("找不到 Main.lua，Lua初始化失败");
+            yield break;
+        }
+
+        try
+        {
+            LuaEnv.DoString("require('Main')");
+            IsReady = true;
+            Debug.Log("Lua脚本初始化成功");
+        }
+        catch (System.Exception e)
+        {
+            Debug.LogError($"Lua初始化异常：{e}");
+        }
+    }
+
+    // 返回Lua文件的字节
+    private byte[] CustomLoader(ref string filepath)
+    {
+        if (luaScripts.TryGetValue(filepath, out byte[] bytes))
+        {
+            return bytes;
+        }
+
+        Debug.Log("找不到Lua脚本：" + filepath);
+        return null;
+    }
+
+    private IEnumerator LoadLuaScripts()
+    {
+        var handle = Addressables.LoadAssetsAsync<TextAsset>("LuaScripts", null);
+
+        yield return handle;
+
+        if (handle.Status == AsyncOperationStatus.Succeeded)
+        {
+            foreach (TextAsset asset in handle.Result)
+            {
+                luaScripts[asset.name] = asset.bytes;
+
+                Debug.Log("Lua脚本加载成功：" + asset.name);
+            }
+        }
+
+        else
+        {
+            Debug.Log("Lua脚本加载失败");
+        }
+
+        Addressables.Release(handle);
     }
 }
