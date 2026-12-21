@@ -9,7 +9,7 @@ local function class()
         setmetatable(cls, {__index = super})    -- 设置元表，使得子类可以继承父类的方法
     end
 
-    function cls.new(...)
+    function cls:new(...)
         local instance = setmetatable({}, cls)
         instance.class = cls
         if instance.ctor then

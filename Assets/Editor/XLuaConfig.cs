@@ -16,7 +16,6 @@ public static class XLuaConfig
     typeof(RectTransform),
     typeof(MonoBehaviour),
     typeof(Coroutine),
-    typeof(Type),                    // typeof(CS.UnityEngine.Rigidbody2D) 用
 
     // 协程等待
     typeof(WaitForSeconds),

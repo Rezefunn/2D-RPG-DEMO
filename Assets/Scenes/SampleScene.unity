@@ -1274,7 +1274,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 92be5687921514b488243928768b1c5f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  luaClassName: 
+  luaClassName: XLuaTest
 --- !u!212 &1530778880
 SpriteRenderer:
   m_ObjectHideFlags: 0

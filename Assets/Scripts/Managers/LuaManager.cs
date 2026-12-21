@@ -10,6 +10,7 @@ public class LuaManager
     public static LuaManager Instance { get; private set; }
 
     public LuaEnv LuaEnv { get; private set; }
+    public int luaBehaviourCount;   // 计数所有的LuaBehaviour实例
 
     private Dictionary<string, byte[]> luaScripts = new Dictionary<string, byte[]>();
 
@@ -39,7 +40,18 @@ public class LuaManager
         }
     }
 
-    public void OnDestroy()
+    // LuaBehaviour销毁时调用尝试释放
+    public void TryShutdown()
+    {
+        // 还有LuaBehaviour没被销毁则返回
+        if (luaBehaviourCount > 0)
+            return;
+
+        Shutdown();
+    }
+
+    // 释放LuaManager
+    private void Shutdown()
     {
         LuaEnv?.Dispose();
         LuaEnv = null;
@@ -57,7 +69,7 @@ public class LuaManager
     {
         yield return LoadLuaScripts();
 
-        if (!luaScripts.ContainsKey("Main"))
+        if (!luaScripts.ContainsKey("Main.lua"))
         {
             Debug.LogError("找不到 Main.lua，Lua初始化失败");
             yield break;
@@ -78,7 +90,7 @@ public class LuaManager
     // 返回Lua文件的字节
     private byte[] CustomLoader(ref string filepath)
     {
-        if (luaScripts.TryGetValue(filepath, out byte[] bytes))
+        if (luaScripts.TryGetValue(filepath + ".lua", out byte[] bytes))
         {
             return bytes;
         }
@@ -87,6 +99,7 @@ public class LuaManager
         return null;
     }
 
+    // 从Addressables异步加载Lua脚本
     private IEnumerator LoadLuaScripts()
     {
         var handle = Addressables.LoadAssetsAsync<TextAsset>("LuaScripts", null);

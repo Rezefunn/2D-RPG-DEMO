@@ -38,9 +38,6 @@ public class GameRoot : MonoBehaviour
     private void OnDestroy()
     {
         isGameReady = false;
-
-        if (LuaManager.Instance != null) 
-            LuaManager.Instance.OnDestroy();
     }
 
 }

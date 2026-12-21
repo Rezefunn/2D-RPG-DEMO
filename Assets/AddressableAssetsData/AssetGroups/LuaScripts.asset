@@ -17,6 +17,12 @@ MonoBehaviour:
     m_SerializedData: []
   m_GUID: 1638fd78826d61e47bca8f8e870739e3
   m_SerializeEntries:
+  - m_GUID: 5ff36316f47988248adc4b0c4752a0f9
+    m_Address: Assets/Lua/XLuaTest.lua
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - LuaScripts
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 8a7c10b085a05d34386974d51a2d0039
     m_Address: Assets/Lua/Pool/ObjectPool.lua
     m_ReadOnly: 0
@@ -25,6 +31,12 @@ MonoBehaviour:
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: b2d79bfa7ae8d84419140fa050cf3bda
     m_Address: Assets/Lua/BaseView.lua
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - LuaScripts
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: c41bf2c685fe99846a9e709189662881
+    m_Address: Assets/Lua/Main.lua
     m_ReadOnly: 0
     m_SerializedLabels:
     - LuaScripts

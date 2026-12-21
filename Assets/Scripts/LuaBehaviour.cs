@@ -34,9 +34,13 @@ public class LuaBehaviour : MonoBehaviour
         startFunc?.Call(luaInstance);
     }
 
+    // 初始化Lua脚本
     private void InitLuaInstance()
     {
         if (string.IsNullOrEmpty(luaClassName)) return;
+
+        if (LuaManager.Instance != null)
+            LuaManager.Instance.luaBehaviourCount++;
 
         // 从 Lua 全局表获取“类”
         LuaTable classTable = LuaEnv.Global.Get<LuaTable>(luaClassName);
@@ -100,8 +104,9 @@ public class LuaBehaviour : MonoBehaviour
 
     void OnDestroy()
     {
-        if (luaInstance != null) 
-            onDestroyFunc?.Call(luaInstance);
+        if (luaInstance == null) return;
+
+        onDestroyFunc?.Call(luaInstance);
 
         // 释放所有 Lua 引用，否则 LuaTable/LuaFunction 会泄漏
         awakeFunc?.Dispose();
@@ -112,6 +117,9 @@ public class LuaBehaviour : MonoBehaviour
 
         awakeFunc = startFunc = updateFunc = onDestroyFunc = null;
         luaInstance = null;
+
+        LuaManager.Instance.luaBehaviourCount--;
+        LuaManager.Instance.TryShutdown();
     }
 
     /// <summary>供 C# 侧主动调用 Lua 实例的方法</summary>
