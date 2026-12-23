@@ -11,7 +11,7 @@
 
 local class = require("class")
 local BaseView = require("BaseView")
-local ObjectPool = require("Pool.ObjectPool")
+local ObjectPool = require("ObjectPool")
 
 local ArrowPool = class("ArrowPool", BaseView)
 

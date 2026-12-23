@@ -90,6 +90,8 @@ public class LuaManager
     // 返回Lua文件的字节
     private byte[] CustomLoader(ref string filepath)
     {
+        Debug.Log("Loader 收到的filepath: " +  filepath);
+
         if (luaScripts.TryGetValue(filepath + ".lua", out byte[] bytes))
         {
             return bytes;

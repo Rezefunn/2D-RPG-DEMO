@@ -1,0 +1,16 @@
+local class = require("class")
+local Entity = class("Entity")
+
+function Entity:Awake()
+    
+end
+
+function Entity:Start()
+    self.anim = self.gameObject:GetComponent(typeof(UE.Animator))
+end
+
+function Entity:Update()
+    
+end
+
+return Entity

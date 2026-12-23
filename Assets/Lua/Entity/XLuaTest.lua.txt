@@ -1,0 +1,29 @@
+local class = require("class")
+local XLuaTest = class("XLuaTest")
+
+function XLuaTest:ctor(gameObject)
+    self.gameObject = gameObject
+    self.transform = gameObject.transform
+
+    self.moveSpeed = 5
+    self.targetPosition = UE.Vector2(5, 5)
+end
+
+function XLuaTest:Awake()
+    self.transform.localPosition = UE.Vector3.zero
+    UE.Debug.Log("XLuaTest Awake")
+end
+
+function XLuaTest:Start()
+    UE.Debug.Log("XLuaTest Start")
+end
+
+function XLuaTest:Update()
+    self.transform.localPosition = UE.Vector3.Lerp(
+    self.transform.localPosition,
+    UE.Vector3(self.targetPosition.x, self.targetPosition.y, 0),
+    self.moveSpeed * UE.Time.deltaTime
+)
+end
+
+return XLuaTest

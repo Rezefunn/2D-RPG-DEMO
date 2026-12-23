@@ -1,0 +1,19 @@
+local class = require("class")
+local PlayerStateMachine = class("PlayerStateMachine")
+
+function PlayerStateMachine:Initialize(_playerState)
+    self.currentState = _playerState
+    self.currentState:Enter()
+end
+
+function PlayerStateMachine:ChangeState(_playerState)
+    if self.currentState then
+        self.currentState:Exit()
+    end
+
+    self.currentState = _playerState
+    self.currentState:Enter()
+end
+
+return PlayerStateMachine
+

@@ -1,0 +1,6 @@
+--#region Lua侧代码约束
+-- 1.require不能带任何路径前缀"Assets/Lua/"和后缀，否则在打包后会找不到模块
+-- 2.
+--#endregion
+
+UE = CS.UnityEngine

@@ -17,6 +17,18 @@ MonoBehaviour:
     m_SerializedData: []
   m_GUID: 1638fd78826d61e47bca8f8e870739e3
   m_SerializeEntries:
+  - m_GUID: 1ca3f1add565d334b89ddb9788c76ccf
+    m_Address: Assets/Lua/Entity/Player/PlayerState.lua.txt
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - LuaScripts
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 2f9e7ca627512dd4a8f3da383b19c51b
+    m_Address: Assets/Lua/Entity/Player/PlayerStateMachine.lua.txt
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - LuaScripts
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 5ff36316f47988248adc4b0c4752a0f9
     m_Address: Assets/Lua/XLuaTest.lua
     m_ReadOnly: 0

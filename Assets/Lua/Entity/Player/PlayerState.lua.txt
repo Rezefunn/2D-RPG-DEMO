@@ -1,0 +1,23 @@
+local class = require("class")
+local PlayerState = class("PlayerState")
+
+function PlayerState:ctor(_player, _stateMachine, _animBoolName)
+    self.player = _player
+    self.stateMachine = _stateMachine
+    self.animBoolName = _animBoolName
+    
+end
+
+function PlayerState:Enter()
+    self.player.anim:SetBool(self.animBoolName, true)
+end
+
+function PlayerState:Update()
+    
+end
+
+function PlayerState:Exit()
+    self.player.anim:SetBool(self.animBoolName, false)
+end
+
+return PlayerState

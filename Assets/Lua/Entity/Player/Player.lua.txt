@@ -1,0 +1,21 @@
+local class = require "class"
+local Player = class("Player", require("Entity"))
+
+function Player:Awake()
+    self.super.Awake(self)
+    self.stateMachine = require("PlayerStateMachine"):new()
+end
+
+function Player:Start()
+    self.super.Start(self)
+end
+
+function Player:Update()
+    self.super.Update(self)
+end
+
+function Player:Die()
+    
+end
+
+return Player
